@@ -1,10 +1,14 @@
 Tienda - Patrones Estructurales
 📌 Descripción
 
-Este proyecto implementa patrones de diseño estructurales en Java utilizando Spring Boot.
-Se aplican los patrones Adapter, Composite y Decorator en un contexto de tienda.
-
+Proyecto desarrollado en Spring Boot que implementa múltiples patrones de diseño para modelar una tienda virtual.
+Se aplican los patrones:
+Adapter
+Composite
+Decorator
+Facade
 🧩 Patrones Implementados
+
 🔹 Adapter
 
 Permite integrar diferentes pasarelas de pago (PayPal, Stripe) bajo una misma interfaz.
@@ -13,17 +17,43 @@ Permite integrar diferentes pasarelas de pago (PayPal, Stripe) bajo una misma in
 
 Permite manejar productos individuales y categorías como una estructura jerárquica.
 
-🔹 Decorator
+🔹Decorator
 
-Permite agregar funcionalidades adicionales como envío express o seguro sin modificar el objeto base.
+Permite agregar funcionalidades adicionales al procesamiento de órdenes sin modificar la clase base.
 
-Tienda - Patrones Estructurales
+🔗 Cadena de Decoradores
+Auditoria → Validacion → Logging → Base
+⚙️ Funcionalidad
+Logging: registra ejecución y tiempo
+Validación: verifica datos de entrada
+Auditoría: guarda registro de la operación
+💡 Justificación
+
+Se usa Decorator para evitar modificar el servicio base y permitir agregar funcionalidades de forma flexible.
+
+🔹 Facade
+
+Simplifica el uso del subsistema de notificaciones.
+
+Servicios internos:
+EmailService
+SMSService
+PushService
+Función
+
+Permite enviar notificaciones con una sola llamada:
+
+notificacionFacade.notificarCompraExitosa(...)
+
+Justificación
+Reduce la complejidad y el acoplamiento del cliente con múltiples servicios.
+
 
 🧪 Pruebas
 
 Se realizaron pruebas unitarias para validar el funcionamiento de los patrones.
 
-📸 Evidencia de los 4 Test
-![Test](img/Test.png)
-📸 Evidencia Ejecucion
-![Ejecucion Test](img/Ejecucion.png)
+📸 Evidencias
+![Test](img/DecoratorTest.png)
+📸 Evidencia Ejecucion De Todos los Test
+![Ejecucion Test](img/TodosTest.png)
