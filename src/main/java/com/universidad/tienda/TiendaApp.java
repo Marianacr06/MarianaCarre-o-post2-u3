@@ -21,4 +21,5 @@ public class TiendaApp implements CommandLineRunner {
         boolean ok = servicio.realizarCompra(4500000, "tok_test_123");
         System.out.println("Pago exitoso: " + ok);
     }
+
 }
